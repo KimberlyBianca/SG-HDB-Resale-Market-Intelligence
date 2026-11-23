@@ -3,19 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NUS MSBA Antigravity Lab - KimberlyBianca</title>
+  <title>Singapore HDB Resale Market Intelligence | Kimberly Bianca</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card-bg: #111827;
-      --border: #1f2937;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.15);
-      --badge-bg: #064e3b;
-      --badge-text: #6ee7b7;
-      --badge-border: #059669;
-      --text: #f9fafb;
-      --text-muted: #9ca3af;
+      /* Warm Beige Theme Palette */
+      --bg: #f5efe6;
+      --bg-accent: #ede4d8;
+      --card-bg: #ffffff;
+      --card-hover: #faf7f2;
+      --border: #e3d9cc;
+      --border-light: #ebe3d8;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --text-dim: #8c8275;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent-purple: #6366f1;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-rose: #e11d48;
+      --shadow: 0 10px 25px -5px rgba(120, 100, 80, 0.1), 0 4px 6px -2px rgba(120, 100, 80, 0.05);
     }
     * {
       box-sizing: border-box;
@@ -24,102 +33,848 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top center, #1e293b 0%, var(--bg) 80%);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 24px;
+      background-color: var(--bg);
+      background-image: radial-gradient(#e6dcce 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 32px 24px;
     }
-    .card {
-      background-color: var(--card-bg);
-      border: 1px solid var(--border);
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid #334155;
       border-radius: 16px;
-      padding: 48px;
-      max-width: 580px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 50px var(--accent-glow);
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 60px var(--accent-glow);
-    }
-    .avatar-ring {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-    }
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 15px 30px -10px rgba(15, 23, 42, 0.3);
+      position: relative;
+      overflow: hidden;
       color: #ffffff;
-      margin-bottom: 10px;
     }
-    .username-highlight {
-      background: linear-gradient(90deg, #38bdf8, #818cf8);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    header::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+      pointer-events: none;
     }
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 15px;
-      line-height: 1.5;
-      margin-bottom: 24px;
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 18px;
+      padding: 4px 12px;
       border-radius: 9999px;
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid var(--badge-border);
-      font-weight: 600;
-      font-size: 13.5px;
-      letter-spacing: 0.01em;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
-    .footer {
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    .badge-primary { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4); }
+    .badge-cohort { background: rgba(129, 140, 248, 0.2); color: #c7d2fe; border: 1px solid rgba(129, 140, 248, 0.4); }
+    .badge-track { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .header-desc {
+      font-size: 16px;
+      color: #94a3b8;
+      max-width: 860px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .meta-bar strong { color: #ffffff; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .kpi-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .kpi-card:hover {
+      border-color: #cbbeab;
+      background-color: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .kpi-title {
       font-size: 13px;
       color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
-    .footer a {
-      color: var(--accent);
+    .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Chart Layout */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 960px) {
+      .chart-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .chart-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-card.full-width {
+      grid-column: 1 / -1;
+    }
+    .chart-header {
+      margin-bottom: 18px;
+    }
+    .chart-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .chart-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .canvas-container {
+      position: relative;
+      width: 100%;
+      height: 320px;
+    }
+
+    /* Outlier Table */
+    .table-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+      margin-top: 14px;
+    }
+    th {
+      background-color: #f7f2eb;
+      color: #475569;
+      padding: 12px 16px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+      text-transform: uppercase;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-main);
+    }
+    tr:hover td {
+      background-color: #faf7f2;
+    }
+    .tag-million {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    /* Executive Insights */
+    .insights-section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .insight-card {
+      background-color: #faf7f2;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      border-left: 4px solid var(--primary);
+    }
+    .insight-card.purple { border-left-color: var(--accent-purple); }
+    .insight-card.emerald { border-left-color: var(--accent-emerald); }
+    .insight-card.amber { border-left-color: var(--accent-amber); }
+
+    .insight-card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .insight-card p {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    /* Recommendations */
+    .recommendations-box {
+      background: #fdfaf6;
+      border: 1px solid #dfd3c3;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .recommendations-box h3 {
+      color: #0369a1;
+      font-size: 17px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .rec-list {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rec-item {
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+    .rec-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(2, 132, 199, 0.15);
+      color: #0284c7;
+      border: 1px solid rgba(2, 132, 199, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+    footer a {
+      color: var(--primary-dark);
       text-decoration: none;
+      font-weight: 600;
     }
-    .footer a:hover {
+    footer a:hover {
       text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar-ring">🚀</div>
-    <h1>Hi NUS Antigravity Hackathon! I am <span class="username-highlight">KimberlyBianca</span></h1>
-    <p class="subtitle">NUS MSBA Build with Antigravity Hands-on Lab (2026-11-23)</p>
-    <div class="badge">
-      Status: Initial Environment Verification Passed ✅
+
+<div class="container">
+
+  <!-- Executive Header -->
+  <header>
+    <div class="tag-row">
+      <span class="badge badge-primary">NUS MSBA Lab 2026</span>
+      <span class="badge badge-track">Track 3: HDB Resale Intelligence</span>
+      <span class="badge badge-cohort">Executive Briefing</span>
     </div>
-    <div class="footer">
-      <span>Track: HDB Resale Intelligence</span>
-      <a href="https://github.com/nus-msba-antigravity-2026/nus-msba-antigravity-lab-2026/pull/35" target="_blank">View Draft PR #35</a>
+    <h1>Singapore HDB Resale Market Intelligence</h1>
+    <p class="header-desc">
+      Empirical analysis of pricing dynamics, flat type differentials, town-level valuation spreads, and the lease-decay paradox across 5,000 public housing transactions.
+    </p>
+    <div class="meta-bar">
+      <div><strong>Author:</strong> Kimberly Bianca (<code>KimberlyBianca</code>)</div>
+      <div><strong>Dataset:</strong> <code>data/hdb_resale_sample.csv</code> (5,000 Records, 2017)</div>
+      <div><strong>Engine:</strong> Chart.js 4.4 + Google Antigravity</div>
+      <div><strong>Submission PR:</strong> <a href="https://github.com/nus-msba-antigravity-2026/nus-msba-antigravity-lab-2026/pull/35" target="_blank" style="color:#38bdf8;">Draft PR #35</a></div>
+    </div>
+  </header>
+
+  <!-- 4 KPI Summary Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">
+        Median Resale Price
+        <span style="color: #0284c7;">🏷️</span>
+      </div>
+      <div class="kpi-value">$410,000</div>
+      <div class="kpi-sub">Mean: $439,893 | IQR: $335,000 – $508,000</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">
+        Median Price / SQM
+        <span style="color: #059669;">📐</span>
+      </div>
+      <div class="kpi-value">$4,338</div>
+      <div class="kpi-sub">Mean: $4,609/sqm | Max: $9,700/sqm (Central)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">
+        Seasonal Rebound (Mar '17)
+        <span style="color: #6366f1;">📈</span>
+      </div>
+      <div class="kpi-value">+75.4%</div>
+      <div class="kpi-sub">Monthly Volume: 1,085 (Feb) → 1,903 (Mar)</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">
+        Million-Dollar Club
+        <span style="color: #e11d48;">🏆</span>
+      </div>
+      <div class="kpi-value">9 Units</div>
+      <div class="kpi-sub">Peak: $1,180,000 (Bishan 40–42 Storey 5-Room)</div>
     </div>
   </div>
+
+  <!-- Interactive Charts Grid -->
+  <div class="chart-grid">
+    <!-- Chart 1: Monthly Trends -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">1. Transaction Volume & Median Resale Price Trend</div>
+        <div class="chart-desc">Monthly transaction velocity and price movement across Q1-Q2 2017</div>
+      </div>
+      <div class="canvas-container">
+        <canvas id="monthlyChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 2: Flat Type Economics -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">2. Flat Type Economics: Ticket Price vs Unit Price ($/sqm)</div>
+        <div class="chart-desc">Per-SQM Inversion: Smaller units command the highest unit rates</div>
+      </div>
+      <div class="canvas-container">
+        <canvas id="flatTypeChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 3: Geographic Disparity -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">3. Geographic Price Disparity: Top & Bottom 5 Towns ($/sqm)</div>
+        <div class="chart-desc">Central Area commands a 2.17x premium over Outer Ring (Choa Chu Kang)</div>
+      </div>
+      <div class="canvas-container">
+        <canvas id="townChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Chart 4: Lease Decay Paradox -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <div class="chart-title">4. The Remaining Lease Paradox ($/sqm vs Lease Bracket)</div>
+        <div class="chart-desc">Prime location premiums offset age depreciation in 50–60 year old flats</div>
+      </div>
+      <div class="canvas-container">
+        <canvas id="leaseChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Million Dollar Transactions Outlier Table -->
+  <div class="table-card">
+    <div class="chart-title">Peak Value Transactions: Singapore Million-Dollar HDB Benchmark</div>
+    <div class="chart-desc">High-floor, mature-estate trophy units commanding executive pricing</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Town</th>
+          <th>Flat Type</th>
+          <th>Storey Range</th>
+          <th>Floor Area</th>
+          <th>Remaining Lease</th>
+          <th>Resale Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2017-02</td>
+          <td><strong>BISHAN</strong></td>
+          <td>5 ROOM</td>
+          <td>40 TO 42</td>
+          <td>120 sqm</td>
+          <td>93y 07m</td>
+          <td><span class="tag-million">$1,180,000</span></td>
+        </tr>
+        <tr>
+          <td>2017-03</td>
+          <td><strong>CENTRAL AREA</strong> (Pinnacle@Duxton)</td>
+          <td>5 ROOM</td>
+          <td>40 TO 42</td>
+          <td>106 sqm</td>
+          <td>92y 10m</td>
+          <td><span class="tag-million">$1,116,000</span></td>
+        </tr>
+        <tr>
+          <td>2017-01</td>
+          <td><strong>CENTRAL AREA</strong> (Pinnacle@Duxton)</td>
+          <td>5 ROOM</td>
+          <td>49 TO 51</td>
+          <td>105 sqm</td>
+          <td>93y 00m</td>
+          <td><span class="tag-million">$1,108,000</span></td>
+        </tr>
+        <tr>
+          <td>2017-03</td>
+          <td><strong>BISHAN</strong></td>
+          <td>EXECUTIVE</td>
+          <td>10 TO 12</td>
+          <td>146 sqm</td>
+          <td>69y 06m</td>
+          <td><span class="tag-million">$1,088,000</span></td>
+        </tr>
+        <tr>
+          <td>2017-03</td>
+          <td><strong>CENTRAL AREA</strong></td>
+          <td>5 ROOM</td>
+          <td>46 TO 48</td>
+          <td>107 sqm</td>
+          <td>92y 10m</td>
+          <td><span class="tag-million">$1,046,000</span></td>
+        </tr>
+        <tr>
+          <td>2017-04</td>
+          <td><strong>CLEMENTI</strong></td>
+          <td>5 ROOM</td>
+          <td>37 TO 39</td>
+          <td>119 sqm</td>
+          <td>94y 03m</td>
+          <td><span class="tag-million">$1,040,000</span></td>
+        </tr>
+        <tr>
+          <td>2017-01</td>
+          <td><strong>KALLANG/WHAMPOA</strong></td>
+          <td>5 ROOM</td>
+          <td>25 TO 27</td>
+          <td>119 sqm</td>
+          <td>93y 00m</td>
+          <td><span class="tag-million">$1,005,000</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Executive Insights Panel -->
+  <div class="insights-section">
+    <div class="section-title">
+      <span>💡</span> Executive Empirical Findings & Strategic Takeaways
+    </div>
+
+    <div class="insight-grid">
+      <div class="insight-card">
+        <h3>1. The Per-SQM Valuation Inversion</h3>
+        <p>
+          While 5-Room and Executive units lead in nominal pricing (Median: <strong>$485,000</strong> & <strong>$600,000</strong>), unit economics are inverted. 2-Room flats trade at <strong>$5,326/sqm</strong> median (+23% over 4-Room flats), driven by lower quantum thresholds and acute rental/downsizing demand.
+        </p>
+      </div>
+
+      <div class="insight-card purple">
+        <h3>2. Location Dominates Lease Depreciation</h3>
+        <p>
+          Traditional economic models assume strict depreciation with age. However, flats with <strong>50–60 years</strong> remaining lease trade at a median of <strong>$4,815/sqm</strong>—outperforming 71–80 year flats (<strong>$3,899/sqm</strong>) by <strong>23.5%</strong>. This paradox is driven by mature estate locations (Bukit Merah, Queenstown, Tiong Bahru).
+        </p>
+      </div>
+
+      <div class="insight-card emerald">
+        <h3>3. Post-CNY Seasonal Velocity Spike</h3>
+        <p>
+          Transaction volume surged <strong>+75.4%</strong> from 1,085 in February to 1,903 in March 2017 while median price held steady at $415,000. Sellers should time listings for late Q1 to capitalize on high market liquidity.
+        </p>
+      </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="recommendations-box">
+      <h3>🎯 Actionable Recommendations for Stakeholders</h3>
+      <ul class="rec-list">
+        <li class="rec-item">
+          <div class="rec-num">1</div>
+          <div>
+            <strong>First-Time Buyers / Budget Optimizers:</strong> Target 4-Room units in non-mature OCR estates (Choa Chu Kang, Woodlands, Sembawang). They offer the lowest unit entry rates (<strong>$3,455–$3,727/sqm</strong>) while providing 90–95 sqm of living space.
+          </div>
+        </li>
+        <li class="rec-item">
+          <div class="rec-num">2</div>
+          <div>
+            <strong>Upgraders & Capital Preservers:</strong> Be cautious when buying aging 50-year lease flats in prime areas for pure investment; while unit rates are high today, CPF financing limits and eventual lease decay will restrict future buyer exit liquidity.
+          </div>
+        </li>
+        <li class="rec-item">
+          <div class="rec-num">3</div>
+          <div>
+            <strong>Policy Analysts:</strong> Million-dollar HDB occurrences cluster strictly in high-floor units (Storey 35+) in Bishan and Central Area with long remaining leases (>90 years). Monitoring high-elevation premiums can help refine CPF housing grant tiers.
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    NUS MSBA 'Build with Antigravity' Hands-on Lab 2026 | Built by <strong>Kimberly Bianca</strong> (<a href="https://github.com/KimberlyBianca" target="_blank">@KimberlyBianca</a>) | <a href="https://github.com/nus-msba-antigravity-2026/nus-msba-antigravity-lab-2026/issues/42" target="_blank">Classroom Lab Notebook #42</a>
+  </footer>
+
+</div>
+
+<!-- Interactive Chart.js Scripts -->
+<script>
+  // Styling adjusted for warm beige theme
+  Chart.defaults.color = '#475569';
+  Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+
+  // Chart 1: Monthly Trends (Dual Axis)
+  const ctxMonthly = document.getElementById('monthlyChart').getContext('2d');
+  new Chart(ctxMonthly, {
+    type: 'bar',
+    data: {
+      labels: ['2017-01', '2017-02', '2017-03', '2017-04'],
+      datasets: [
+        {
+          type: 'line',
+          label: 'Median Price ($)',
+          data: [405000, 415000, 415000, 395000],
+          borderColor: '#0284c7',
+          backgroundColor: '#0284c7',
+          borderWidth: 3,
+          tension: 0.3,
+          yAxisID: 'yPrice',
+          pointRadius: 5,
+          pointHoverRadius: 7
+        },
+        {
+          type: 'bar',
+          label: 'Volume (Units)',
+          data: [1185, 1085, 1903, 827],
+          backgroundColor: 'rgba(99, 102, 241, 0.4)',
+          borderColor: '#6366f1',
+          borderWidth: 1.5,
+          borderRadius: 6,
+          yAxisID: 'yVol'
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          backgroundColor: '#1e293b',
+          titleColor: '#fff',
+          bodyColor: '#cbd5e1',
+          borderColor: '#334155',
+          borderWidth: 1,
+          callbacks: {
+            label: function(context) {
+              if (context.dataset.label.includes('Price')) {
+                return ' ' + context.dataset.label + ': $' + context.raw.toLocaleString();
+              }
+              return ' ' + context.dataset.label + ': ' + context.raw.toLocaleString() + ' units';
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(0, 0, 0, 0.05)' } },
+        yPrice: {
+          type: 'linear',
+          position: 'left',
+          min: 350000,
+          max: 450000,
+          grid: { color: 'rgba(0, 0, 0, 0.05)' },
+          ticks: {
+            callback: value => '$' + (value / 1000) + 'k'
+          }
+        },
+        yVol: {
+          type: 'linear',
+          position: 'right',
+          min: 0,
+          max: 2200,
+          grid: { drawOnChartArea: false },
+          ticks: {
+            callback: value => value + ' units'
+          }
+        }
+      }
+    }
+  });
+
+  // Chart 2: Flat Type Economics (Comparison)
+  const ctxFlat = document.getElementById('flatTypeChart').getContext('2d');
+  new Chart(ctxFlat, {
+    type: 'bar',
+    data: {
+      labels: ['1 ROOM', '2 ROOM', '3 ROOM', '4 ROOM', '5 ROOM', 'EXECUTIVE'],
+      datasets: [
+        {
+          label: 'Median Price / SQM ($)',
+          data: [6742, 5326, 4483, 4320, 4091, 4258],
+          backgroundColor: '#059669',
+          borderRadius: 6,
+          yAxisID: 'yPsm'
+        },
+        {
+          type: 'line',
+          label: 'Median Total Price ($)',
+          data: [209000, 240000, 305000, 410000, 485000, 600000],
+          borderColor: '#d97706',
+          backgroundColor: '#d97706',
+          borderWidth: 3,
+          yAxisID: 'yTotal',
+          pointRadius: 5
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          backgroundColor: '#1e293b',
+          titleColor: '#fff',
+          bodyColor: '#cbd5e1',
+          callbacks: {
+            label: function(ctx) {
+              if (ctx.dataset.label.includes('SQM')) {
+                return ' ' + ctx.dataset.label + ': $' + ctx.raw.toLocaleString() + ' / sqm';
+              }
+              return ' ' + ctx.dataset.label + ': $' + ctx.raw.toLocaleString();
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(0, 0, 0, 0.05)' } },
+        yPsm: {
+          type: 'linear',
+          position: 'left',
+          min: 3000,
+          max: 7500,
+          grid: { color: 'rgba(0, 0, 0, 0.05)' },
+          ticks: {
+            callback: v => '$' + v
+          }
+        },
+        yTotal: {
+          type: 'linear',
+          position: 'right',
+          min: 150000,
+          max: 700000,
+          grid: { drawOnChartArea: false },
+          ticks: {
+            callback: v => '$' + (v / 1000) + 'k'
+          }
+        }
+      }
+    }
+  });
+
+  // Chart 3: Top 5 & Bottom 5 Towns by Median PSM
+  const ctxTown = document.getElementById('townChart').getContext('2d');
+  new Chart(ctxTown, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Central Area', 'Bukit Timah', 'Queenstown', 'Bukit Merah', 'Bishan',
+        'Bukit Panjang', 'Pasir Ris', 'Sembawang', 'Woodlands', 'Choa Chu Kang'
+      ],
+      datasets: [{
+        label: 'Median Price / SQM ($)',
+        data: [7508, 6442, 6179, 6045, 6016, 3922, 3804, 3727, 3626, 3455],
+        backgroundColor: [
+          '#0284c7', '#0284c7', '#0284c7', '#0284c7', '#0284c7',
+          '#94a3b8', '#94a3b8', '#94a3b8', '#94a3b8', '#94a3b8'
+        ],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1e293b',
+          titleColor: '#fff',
+          bodyColor: '#cbd5e1',
+          callbacks: {
+            label: ctx => ' Median Rate: $' + ctx.raw.toLocaleString() + ' / sqm'
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { color: 'rgba(0, 0, 0, 0.05)' },
+          ticks: { callback: v => '$' + v }
+        },
+        y: {
+          grid: { display: false }
+        }
+      }
+    }
+  });
+
+  // Chart 4: Lease Decay Bracket vs Price/SQM
+  const ctxLease = document.getElementById('leaseChart').getContext('2d');
+  new Chart(ctxLease, {
+    type: 'bar',
+    data: {
+      labels: ['50–60 yrs (Old/Mature)', '61–70 yrs', '71–80 yrs', '81–90 yrs', '91–100 yrs (New/MOP)'],
+      datasets: [
+        {
+          label: 'Median Price / SQM ($)',
+          data: [4815, 4381, 3899, 4059, 5221],
+          backgroundColor: [
+            '#d97706',
+            'rgba(217, 119, 6, 0.55)',
+            'rgba(2, 132, 199, 0.4)',
+            'rgba(2, 132, 199, 0.65)',
+            '#0284c7'
+          ],
+          borderRadius: 6,
+          yAxisID: 'y'
+        },
+        {
+          type: 'line',
+          label: 'Median Resale Price ($)',
+          data: [320000, 358000, 437000, 432000, 491500],
+          borderColor: '#e11d48',
+          backgroundColor: '#e11d48',
+          borderWidth: 2.5,
+          yAxisID: 'yPrice',
+          pointRadius: 5
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'top' },
+        tooltip: {
+          backgroundColor: '#1e293b',
+          titleColor: '#fff',
+          bodyColor: '#cbd5e1',
+          callbacks: {
+            label: function(ctx) {
+              if (ctx.dataset.label.includes('SQM')) {
+                return ' ' + ctx.dataset.label + ': $' + ctx.raw.toLocaleString() + ' / sqm';
+              }
+              return ' ' + ctx.dataset.label + ': $' + ctx.raw.toLocaleString();
+            }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: 'rgba(0, 0, 0, 0.05)' } },
+        y: {
+          type: 'linear',
+          position: 'left',
+          min: 3000,
+          max: 6000,
+          grid: { color: 'rgba(0, 0, 0, 0.05)' },
+          ticks: { callback: v => '$' + v }
+        },
+        yPrice: {
+          type: 'linear',
+          position: 'right',
+          min: 250000,
+          max: 550000,
+          grid: { drawOnChartArea: false },
+          ticks: { callback: v => '$' + (v / 1000) + 'k' }
+        }
+      }
+    }
+  });
+</script>
+
 </body>
 </html>
